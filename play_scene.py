@@ -56,6 +56,8 @@ def main():
     ap.add_argument("--seconds", type=float, help="play only this much of the scene")
     ap.add_argument("--speed", type=float, default=1.0, help="1 = real time (use 1 for anything you report)")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--pace-usb", action="store_true",
+                    help="send smaller USB writes while keeping the scene at its requested speed")
     a = ap.parse_args()
 
     name = scene_name(a.team, a.day)
@@ -98,16 +100,18 @@ def main():
     if not r.startswith("READY"): sys.exit(r)
     events, actions, replies, summary, problems = [], [], [], {}, []
     reader_done = threading.Event()
+    stop_reader = threading.Event()
     hubq = queue.Queue()
     t_wall0 = time.perf_counter()
 
     def reader():
         try:
-            while True:
+            while not stop_reader.is_set():
                 try:
-                    kind, seq, p = b.read_frame(timeout=30)
+                    kind, seq, p = b.read_frame(timeout=1)
                 except TimeoutError:
-                    problems.append("the board sent nothing for 30 s"); return
+                    # The board only reports detections, actions, and the final summary.
+                    continue
                 now = time.perf_counter() - t_wall0
                 if kind == "V":
                     tms, k, c, prob, us = struct.unpack("<IBBfI", p)
@@ -160,7 +164,13 @@ def main():
         pa = frame("A", 2 * k, audio[k * AUDIO_PER_TICK:(k + 1) * AUDIO_PER_TICK].astype("<i2").tobytes())
         pm = frame("M", 2 * k + 1, imu[k].astype("<i2").tobytes())
         try:
-            b.s.write(pa + pm); sent_bytes += len(pa) + len(pm)
+            packet = pa + pm
+            if a.pace_usb:
+                for offset in range(0, len(packet), 64):
+                    sent_bytes += b.s.write(packet[offset:offset + 64])
+                    time.sleep(0.001)
+            else:
+                sent_bytes += b.s.write(packet)
         except Exception as ex:                                     # the port went away (unplugged, reset)
             problems.append(f"could not send to the board after {k * TICK:.1f} s: {type(ex).__name__}: {ex}"); break
         due = t0 + (k + 1) * TICK / a.speed
@@ -172,7 +182,9 @@ def main():
     except Exception:
         pass
     wall = time.perf_counter() - t0
-    reader_done.wait(timeout=20)
+    if not reader_done.wait(timeout=20):
+        stop_reader.set()
+        th.join(timeout=2)
     if hw:                                                          # every action gets its reply before saving
         t_wait = time.perf_counter()
         while not hubq.empty() or len(replies) < len(actions):

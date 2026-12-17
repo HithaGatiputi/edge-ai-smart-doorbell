@@ -45,6 +45,7 @@ struct Detector {
   int ignoreA = -1, ignoreB = -1;    // classes that are never an event (_unknown/_silence, or idle)
   int last = -1, run = 0;
   float lastFire = -1e9f;
+  float lastTilt = -1e9f;
   // returns the class if this run of the model completes a detection, else -1
   int step(float t, const float *p, int n, float thr, int need, float cool) {
     int k = 0;
@@ -52,7 +53,13 @@ struct Detector {
     if (k == ignoreA || k == ignoreB || p[k] < thr) { last = -1; run = 0; return -1; }
     run = (k == last) ? run + 1 : 1;
     last = k;
-    if (run >= need && t - lastFire >= cool - 1e-3f) { lastFire = t; run = 0; return k; }   // 1 ms tolerance: float rounding
+    // Owner tilts use their own cooldown so visitor gestures cannot suppress DND.
+    float &lastEvent = (ignoreA == 0 && k == 5) ? lastTilt : lastFire;
+    if (run >= need && t - lastEvent >= cool - 1e-3f) {
+      lastEvent = lastFire = t;
+      run = 0;
+      return k;
+    }
     return -1;
   }
 };

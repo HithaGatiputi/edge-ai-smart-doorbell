@@ -75,6 +75,7 @@ class Detector:
     def __init__(self, labels, ignore, thr, need, cool):
         self.labels, self.ignore, self.thr, self.need, self.cool = labels, ignore, thr, need, cool
         self.last, self.run, self.last_fire = None, 0, -1e9
+        self.last_tilt = -1e9
 
     def step(self, t, p):
         k = int(np.argmax(p)); lab = self.labels[k]
@@ -83,8 +84,12 @@ class Detector:
             return None
         self.run = self.run + 1 if lab == self.last else 1
         self.last = lab
-        if self.run >= self.need and t - self.last_fire >= self.cool - 1e-3:   # 1 ms tolerance, as on the board
-            self.last_fire, self.run = t, 0
+        last_event = self.last_tilt if lab == "tilt" else self.last_fire
+        if self.run >= self.need and t - last_event >= self.cool - 1e-3:
+            if lab == "tilt":
+                self.last_tilt = t
+            self.last_fire = t
+            self.run = 0
             return lab, float(p[k])
         return None
 

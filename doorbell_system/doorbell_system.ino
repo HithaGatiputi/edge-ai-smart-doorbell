@@ -277,6 +277,8 @@ static void handle(Stream &s, char *line) {
 }
 
 void setup() {
+  // One audio packet is larger than the USB serial driver's default RX buffer.
+  Serial.setRxBufferSize(4096);
   Serial.begin(921600);
   Serial.setTimeout(50);
   crcInit();
