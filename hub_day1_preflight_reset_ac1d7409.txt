@@ -1,0 +1,10 @@
+hub_day1_preflight_reset_ac1d7409
+{'ok': True, 'team': 22, 'a1': 'http://127.0.0.1:8001'}
+{'status': 'ok', 'team': 22, 'params': 385, 'val_mae': 5.55}
+{'word_model': 'qat8', 'word_type': 'int8', 'word_bits': 8, 'word_bytes': 43416, 'word_place': 'flash', 'word_kernel': 'c', 'gesture_model': 'qat8', 'gesture_type': 'int8', 'gesture_bits': 8, 'gesture_bytes': 41048, 'gesture_place': 'flash', 'gesture_kernel': 'c', 'espnn': 'yes', 'cpu_mhz': 240, 'sram_free': 320808, 'sram_largest': 262132, 'psram_size': 8388608, 'psram_free': 8115756, 'word_hop': 10, 'word_thr': '0.800', 'word_need': 2, 'word_cool': '1.00', 'gest_hop': 10, 'gest_thr': '0.800', 'gest_need': 2, 'gest_cool': '2.00', 'awake': '6.00'}
+PLACE word sram OK word place=sram bytes=43416
+PLACE gesture sram OK gesture place=sram bytes=41048
+KERNEL word simd OK word kernel=simd
+KERNEL gesture simd OK gesture kernel=simd
+SET word_hop=10 word_thr=0.800 word_need=2 word_cool=1.00 gest_hop=10 gest_thr=0.950 gest_need=2 gest_cool=2.50 awake=6.00 OK word_hop=10 word_thr=0.800 word_need=2 word_cool=1.00 gest_hop=10 gest_thr=0.950 gest_need=2 gest_cool=2.50 awake=6.00
+{'word_model': 'qat8', 'word_type': 'int8', 'word_bits': 8, 'word_bytes': 43416, 'word_place': 'flash', 'word_kernel': 'c', 'gesture_model': 'qat8', 'gesture_type': 'int8', 'gesture_bits': 8, 'gesture_bytes': 41048, 'gesture_place': 'flash', 'gesture_kernel': 'c', 'espnn': 'yes', 'cpu_mhz': 240, 'sram_free': 320808, 'sram_largest': 262132, 'psram_size': 8388608, 'psram_free': 8115756, 'word_hop': 10, 'word_thr': '0.800', 'word_need': 2, 'word_cool': '1.00', 'gest_hop': 10, 'gest_thr': '0.800', 'gest_need': 2, 'gest_cool': '2.00', 'awake': '6.00'} SETTINGS word_hop=10 word_thr=0.800 word_need=2 word_cool=1.00 gest_hop=10 gest_thr=0.800 gest_need=2 gest_cool=2.00 awake=6.00

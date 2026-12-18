@@ -1,0 +1,186 @@
+{
+  "team": 22,
+  "visitors": 2,
+  "counts": {
+    "visitor": 2,
+    "ring": 2,
+    "message": 2,
+    "dnd": 2,
+    "urgent": 1,
+    "cancel": 1
+  },
+  "dnd": false,
+  "held": 2,
+  "log": [
+    {
+      "team": 22,
+      "t": 1.0,
+      "action": "visitor",
+      "cause": "gesture:wave",
+      "reply": "Someone is at the door. Battery: about 109 days left.",
+      "reply_source": "template",
+      "days_left": 108.9,
+      "battery_source": "A1 server http://127.0.0.1:8001",
+      "dnd": false,
+      "notified": true,
+      "timings_ms": {
+        "battery": 61.0,
+        "reply": 0.0,
+        "total": 61.4
+      }
+    },
+    {
+      "team": 22,
+      "t": 2.0,
+      "action": "ring",
+      "cause": "word:go",
+      "reply": "A visitor asked you to come to the door. Battery: about 109 days left.",
+      "reply_source": "template",
+      "days_left": 108.9,
+      "battery_source": "A1 server http://127.0.0.1:8001",
+      "dnd": false,
+      "notified": true,
+      "timings_ms": {
+        "battery": 43.1,
+        "reply": 0.0,
+        "total": 43.6
+      }
+    },
+    {
+      "team": 22,
+      "t": 3.0,
+      "action": "visitor",
+      "cause": "gesture:knock",
+      "reply": "Someone is at the door. Battery: about 107 days left.",
+      "reply_source": "template",
+      "days_left": 107.3,
+      "battery_source": "A1 server http://127.0.0.1:8001",
+      "dnd": false,
+      "notified": true,
+      "timings_ms": {
+        "battery": 64.7,
+        "reply": 0.0,
+        "total": 65.2
+      }
+    },
+    {
+      "team": 22,
+      "t": 4.0,
+      "action": "message",
+      "cause": "word:on",
+      "reply": "A visitor wants to leave a message. Battery: about 107 days left.",
+      "reply_source": "template",
+      "days_left": 107.3,
+      "battery_source": "A1 server http://127.0.0.1:8001",
+      "dnd": false,
+      "notified": true,
+      "timings_ms": {
+        "battery": 50.0,
+        "reply": 0.0,
+        "total": 50.4
+      }
+    },
+    {
+      "team": 22,
+      "t": 5.0,
+      "action": "dnd",
+      "cause": "gesture:tilt",
+      "reply": "Do not disturb is ON: rings and messages are held, urgent visitors still get through. Battery: about 107 days left.",
+      "reply_source": "template",
+      "days_left": 107.3,
+      "battery_source": "A1 server http://127.0.0.1:8001",
+      "dnd": true,
+      "notified": false,
+      "timings_ms": {
+        "battery": 37.0,
+        "reply": 0.0,
+        "total": 37.4
+      }
+    },
+    {
+      "team": 22,
+      "t": 6.0,
+      "action": "ring",
+      "cause": "word:go",
+      "reply": "A visitor's ring is held while do not disturb is on. Battery: about 107 days left.",
+      "reply_source": "template",
+      "days_left": 107.3,
+      "battery_source": "A1 server http://127.0.0.1:8001",
+      "dnd": true,
+      "notified": false,
+      "timings_ms": {
+        "battery": 37.4,
+        "reply": 0.0,
+        "total": 38.0
+      }
+    },
+    {
+      "team": 22,
+      "t": 7.0,
+      "action": "message",
+      "cause": "word:on",
+      "reply": "A visitor's message is held while do not disturb is on. Battery: about 107 days left.",
+      "reply_source": "template",
+      "days_left": 107.3,
+      "battery_source": "A1 server http://127.0.0.1:8001",
+      "dnd": true,
+      "notified": false,
+      "timings_ms": {
+        "battery": 59.3,
+        "reply": 0.0,
+        "total": 59.9
+      }
+    },
+    {
+      "team": 22,
+      "t": 8.0,
+      "action": "urgent",
+      "cause": "gesture:shake",
+      "reply": "Urgent alert: a visitor made the shake gesture. Please check the door. Battery: about 107 days left.",
+      "reply_source": "template",
+      "days_left": 107.3,
+      "battery_source": "A1 server http://127.0.0.1:8001",
+      "dnd": true,
+      "notified": true,
+      "timings_ms": {
+        "battery": 50.0,
+        "reply": 0.0,
+        "total": 50.5
+      }
+    },
+    {
+      "team": 22,
+      "t": 9.0,
+      "action": "dnd",
+      "cause": "gesture:tilt",
+      "reply": "Do not disturb is OFF. Battery: about 107 days left.",
+      "reply_source": "template",
+      "days_left": 107.3,
+      "battery_source": "A1 server http://127.0.0.1:8001",
+      "dnd": false,
+      "notified": false,
+      "timings_ms": {
+        "battery": 40.7,
+        "reply": 0.0,
+        "total": 41.3
+      }
+    },
+    {
+      "team": 22,
+      "t": 10.0,
+      "action": "cancel",
+      "cause": "word:off",
+      "reply": "The visitor cancelled; nothing to do. Battery: about 107 days left.",
+      "reply_source": "template",
+      "days_left": 107.3,
+      "battery_source": "A1 server http://127.0.0.1:8001",
+      "dnd": false,
+      "notified": true,
+      "timings_ms": {
+        "battery": 37.1,
+        "reply": 0.0,
+        "total": 37.5
+      }
+    }
+  ]
+}

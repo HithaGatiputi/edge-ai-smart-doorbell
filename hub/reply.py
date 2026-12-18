@@ -24,10 +24,11 @@ TEMPLATES = {
     "ring": "A visitor asked you to come to the door.",
     "message": "A visitor wants to leave a message.",
     "cancel": "The visitor cancelled; nothing to do.",
-    "urgent": "A visitor says it is URGENT. Please come to the door now.",
+    "urgent": "Urgent alert: a visitor made the shake gesture. Please check the door.",
     "dnd_on": "Do not disturb is ON: rings and messages are held, urgent visitors still get through.",
     "dnd_off": "Do not disturb is OFF.",
-    "held": "A visitor rang, but do not disturb is on: held for later.",
+    "held_ring": "A visitor's ring is held while do not disturb is on.",
+    "held_message": "A visitor's message is held while do not disturb is on.",
 }
 
 PROMPT = ("You are a smart doorbell talking to the owner of the house. Write ONE short, friendly sentence "

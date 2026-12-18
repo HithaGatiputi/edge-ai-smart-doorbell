@@ -34,7 +34,7 @@ import sys
 import time
 
 import requests
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
 from hub.reply import make_reply
 
@@ -72,14 +72,17 @@ def battery_days(reading):
             d = max(float(net(torch.from_numpy(x)).numpy().ravel()[0]), 0.0)
         return round(d, 1), "A1 model (loaded from A1_DIR)", round((time.perf_counter() - t0) * 1000, 1)
     err = None
-    for attempt in (1, 2):                      # one retry: a server that is just starting can refuse once
+    for _ in (1, 2):                            # one retry: a server that is just starting can refuse once
         try:
             r = requests.post(f"{A1_URL}/predict", json=reading, timeout=5)
             r.raise_for_status()
             return round(float(r.json()["days_left"]), 1), f"A1 server {A1_URL}", round((time.perf_counter() - t0) * 1000, 1)
-        except Exception as ex:
+        except (requests.RequestException, ValueError, KeyError, TypeError) as ex:
             err = ex; time.sleep(0.2)
-    return None, f"A1 server not reachable at {A1_URL} ({type(err).__name__})", round((time.perf_counter() - t0) * 1000, 1)
+    raise HTTPException(
+        status_code=503,
+        detail=f"Assignment 1 battery model unavailable at {A1_URL} ({type(err).__name__})",
+    )
 
 
 @app.get("/health")
@@ -94,9 +97,7 @@ def start(body: dict):
                  visitors=0, counts={}, log=[], dnd=False, held=0)
     days, src, _ = battery_days(dict(STATE["status"], rings_per_day=0))
     msg = f"team {STATE['team']}: battery model via {src}; days left at the start of the day: {days}"
-    if days is None:
-        msg = "WARNING: YOUR BATTERY MODEL IS NOT REACHABLE, replies will say 'unknown'. " + msg
-    return dict(message=msg, battery_ok=days is not None)
+    return dict(message=msg, battery_ok=True)
 
 
 @app.post("/event")
@@ -104,20 +105,24 @@ def event(body: dict):
     """One decision from the doorbell: {t, action, cause}."""
     t_in = time.perf_counter()
     act = body.get("action")
-    STATE["counts"][act] = STATE["counts"].get(act, 0) + 1
-    if act == "visitor":
-        STATE["visitors"] += 1
+    visitors = STATE["visitors"] + (1 if act == "visitor" else 0)
+    dnd = STATE["dnd"]
     key = None
     if act == "dnd":
-        STATE["dnd"] = not STATE["dnd"]; key = "dnd_on" if STATE["dnd"] else "dnd_off"
-    elif act in ("ring", "message") and STATE["dnd"]:
-        STATE["held"] += 1; key = "held"
+        dnd = not dnd; key = "dnd_on" if dnd else "dnd_off"
+    elif act in ("ring", "message") and dnd:
+        key = f"held_{act}"
     # the 5-minute scene is one compressed day: visitors so far today = rings_per_day for the battery model
-    reading = dict(STATE["status"], rings_per_day=STATE["visitors"])
+    reading = dict(STATE["status"], rings_per_day=visitors)
     days, src, battery_ms = battery_days(reading)
-    reply, reply_src, reply_ms = make_reply(act, body.get("cause", ""), days, STATE["visitors"], key)
-    out = dict(reply=reply, reply_source=reply_src, days_left=days, battery_source=src, dnd=STATE["dnd"],
-               notified=key not in ("held", "dnd_on", "dnd_off"),
+    reply, reply_src, reply_ms = make_reply(act, body.get("cause", ""), days, visitors, key)
+    STATE["counts"][act] = STATE["counts"].get(act, 0) + 1
+    STATE["visitors"] = visitors
+    STATE["dnd"] = dnd
+    if key in ("held_ring", "held_message"):
+        STATE["held"] += 1
+    out = dict(reply=reply, reply_source=reply_src, days_left=days, battery_source=src, dnd=dnd,
+               notified=key not in ("held_ring", "held_message", "dnd_on", "dnd_off"),
                timings_ms=dict(battery=battery_ms, reply=reply_ms, total=round((time.perf_counter() - t_in) * 1000, 1)))
     STATE["log"].append(dict(body, **out))
     return out

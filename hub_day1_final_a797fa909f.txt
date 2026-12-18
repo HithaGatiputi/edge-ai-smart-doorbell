@@ -1,0 +1,155 @@
+hub_day1_final_a797fa909f COM10 1
+{'ok': True, 'team': 22, 'a1': 'http://127.0.0.1:8001'}
+{'status': 'ok', 'team': 22, 'params': 385, 'val_mae': 5.55}
+play_scene.py --team 22 --day 1 --port COM10 --hub http://127.0.0.1:8000 --tag hub_day1_final_a797fa909f --pace-usb
+Initial {'word_model': 'qat8', 'word_type': 'int8', 'word_bits': 8, 'word_bytes': 43416, 'word_place': 'flash', 'word_kernel': 'c', 'gesture_model': 'qat8', 'gesture_type': 'int8', 'gesture_bits': 8, 'gesture_bytes': 41048, 'gesture_place': 'flash', 'gesture_kernel': 'c', 'espnn': 'yes', 'cpu_mhz': 240, 'sram_free': 320808, 'sram_largest': 262132, 'psram_size': 8388608, 'psram_free': 8115756, 'word_hop': 10, 'word_thr': '0.800', 'word_need': 2, 'word_cool': '1.00', 'gest_hop': 10, 'gest_thr': '0.800', 'gest_need': 2, 'gest_cool': '2.00', 'awake': '6.00'}
+PLACE word sram OK word place=sram bytes=43416
+PLACE gesture sram OK gesture place=sram bytes=41048
+KERNEL word simd OK word kernel=simd
+KERNEL gesture simd OK gesture kernel=simd
+SET word_hop=10 word_thr=0.800 word_need=2 word_cool=1.00 gest_hop=10 gest_thr=0.950 gest_need=2 gest_cool=2.50 awake=6.00 OK word_hop=10 word_thr=0.800 word_need=2 word_cool=1.00 gest_hop=10 gest_thr=0.950 gest_need=2 gest_cool=2.50 awake=6.00
+Verified {'word_model': 'qat8', 'word_type': 'int8', 'word_bits': 8, 'word_bytes': 43416, 'word_place': 'sram', 'word_kernel': 'simd', 'gesture_model': 'qat8', 'gesture_type': 'int8', 'gesture_bits': 8, 'gesture_bytes': 41048, 'gesture_place': 'sram', 'gesture_kernel': 'simd', 'espnn': 'yes', 'cpu_mhz': 240, 'sram_free': 235856, 'sram_largest': 180212, 'psram_size': 8388608, 'psram_free': 8115756, 'word_hop': 10, 'word_thr': '0.800', 'word_need': 2, 'word_cool': '1.00', 'gest_hop': 10, 'gest_thr': '0.950', 'gest_need': 2, 'gest_cool': '2.50', 'awake': '6.00'} SETTINGS word_hop=10 word_thr=0.800 word_need=2 word_cool=1.00 gest_hop=10 gest_thr=0.950 gest_need=2 gest_cool=2.50 awake=6.00
+word model qat8 (int8, sram, simd) | gesture model qat8 (int8, sram, simd)
+SETTINGS word_hop=10 word_thr=0.800 word_need=2 word_cool=1.00 gest_hop=10 gest_thr=0.950 gest_need=2 gest_cool=2.50 awake=6.00
+hub: team 22: battery model via A1 server http://127.0.0.1:8001; days left at the start of the day: 110.5
+playing 300 s of the door at 1.0x ...
+     2.80 s  heard gesture knock   (0.99)
+     2.80 s  ACTION VISITOR  (because of gesture:knock)
+           hub: Someone is at the door. Battery: about 109 days left.  [battery 108.9 days, 84 ms after the board decided]
+     5.19 s  heard word    on      (1.00)
+     5.19 s  ACTION MESSAGE  (because of word:on)
+           hub: A visitor wants to leave a message. Battery: about 109 days left.  [battery 108.9 days, 14 ms after the board decided]
+    13.60 s  heard gesture wave    (1.00)
+    13.60 s  ACTION VISITOR  (because of gesture:wave)
+           hub: Someone is at the door. Battery: about 107 days left.  [battery 107.3 days, 109 ms after the board decided]
+    16.19 s  heard word    go      (1.00)
+    16.19 s  ACTION RING     (because of word:go)
+           hub: A visitor asked you to come to the door. Battery: about 107 days left.  [battery 107.3 days, 20 ms after the board decided]
+    24.60 s  heard gesture knock   (1.00)
+    24.60 s  ACTION VISITOR  (because of gesture:knock)
+           hub: Someone is at the door. Battery: about 105 days left.  [battery 105.2 days, 88 ms after the board decided]
+    27.79 s  heard word    go      (1.00)
+    27.79 s  ACTION RING     (because of word:go)
+           hub: A visitor asked you to come to the door. Battery: about 105 days left.  [battery 105.2 days, 64 ms after the board decided]
+    34.60 s  heard gesture wave    (0.99)
+    34.60 s  ACTION VISITOR  (because of gesture:wave)
+           hub: Someone is at the door. Battery: about 103 days left.  [battery 102.6 days, 80 ms after the board decided]
+    37.99 s  heard word    stop    (1.00)
+    37.99 s  ACTION CANCEL   (because of word:stop)
+           hub: The visitor cancelled; nothing to do. Battery: about 103 days left.  [battery 102.6 days, 14 ms after the board decided]
+    46.40 s  heard gesture wave    (1.00)
+    46.40 s  ACTION VISITOR  (because of gesture:wave)
+           hub: Someone is at the door. Battery: about 100 days left.  [battery 99.8 days, 63 ms after the board decided]
+    48.59 s  heard word    go      (1.00)
+    48.59 s  ACTION RING     (because of word:go)
+           hub: A visitor asked you to come to the door. Battery: about 100 days left.  [battery 99.8 days, 62 ms after the board decided]
+    57.80 s  heard gesture knock   (0.99)
+    57.80 s  ACTION VISITOR  (because of gesture:knock)
+           hub: Someone is at the door. Battery: about 96 days left.  [battery 95.7 days, 72 ms after the board decided]
+    61.00 s  heard gesture shake   (1.00)
+    61.00 s  ACTION URGENT   (because of gesture:shake)
+           hub: Urgent alert: a visitor made the shake gesture. Please check the door. Battery: about 96 days left.  [battery 95.7 days, 18 ms after the board decided]
+    70.20 s  heard gesture wave    (1.00)
+    70.20 s  ACTION VISITOR  (because of gesture:wave)
+           hub: Someone is at the door. Battery: about 91 days left.  [battery 90.6 days, 76 ms after the board decided]
+    82.20 s  heard gesture wave    (1.00)
+    82.20 s  ACTION VISITOR  (because of gesture:wave)
+           hub: Someone is at the door. Battery: about 86 days left.  [battery 85.5 days, 70 ms after the board decided]
+    84.99 s  heard word    off     (1.00)
+    84.99 s  ACTION CANCEL   (because of word:off)
+           hub: The visitor cancelled; nothing to do. Battery: about 86 days left.  [battery 85.5 days, 53 ms after the board decided]
+    94.00 s  heard gesture circle  (1.00)
+    94.40 s  heard gesture tilt    (1.00)
+    94.40 s  ACTION DND      (because of gesture:tilt)
+           hub: Do not disturb is ON: rings and messages are held, urgent visitors still get through. Battery: about 86 days left.  [battery 85.5 days, 19 ms after the board decided]
+    97.40 s  heard gesture circle  (0.99)
+   101.60 s  heard gesture wave    (0.98)
+   101.60 s  ACTION VISITOR  (because of gesture:wave)
+           hub: Someone is at the door. Battery: about 81 days left.  [battery 80.7 days, 68 ms after the board decided]
+   105.20 s  heard gesture shake   (1.00)
+   105.20 s  ACTION URGENT   (because of gesture:shake)
+           hub: Urgent alert: a visitor made the shake gesture. Please check the door. Battery: about 81 days left.  [battery 80.7 days, 54 ms after the board decided]
+   114.80 s  heard gesture wave    (1.00)
+   114.80 s  ACTION VISITOR  (because of gesture:wave)
+           hub: Someone is at the door. Battery: about 77 days left.  [battery 76.8 days, 81 ms after the board decided]
+   118.59 s  heard word    stop    (1.00)
+   118.59 s  ACTION CANCEL   (because of word:stop)
+           hub: The visitor cancelled; nothing to do. Battery: about 77 days left.  [battery 76.8 days, 52 ms after the board decided]
+   125.59 s  heard word    on      (1.00)
+   134.19 s  heard word    off     (1.00)
+   139.60 s  heard gesture knock   (0.99)
+   139.60 s  ACTION VISITOR  (because of gesture:knock)
+           hub: Someone is at the door. Battery: about 74 days left.  [battery 74.0 days, 57 ms after the board decided]
+   142.20 s  heard gesture circle  (0.99)
+   142.20 s  ACTION MESSAGE  (because of gesture:circle)
+           hub: A visitor's message is held while do not disturb is on. Battery: about 74 days left.  [battery 74.0 days, 52 ms after the board decided]
+   152.00 s  heard gesture wave    (1.00)
+   152.00 s  ACTION VISITOR  (because of gesture:wave)
+           hub: Someone is at the door. Battery: about 71 days left.  [battery 71.1 days, 36 ms after the board decided]
+   162.99 s  heard word    stop    (1.00)
+   171.40 s  heard gesture wave    (1.00)
+   171.40 s  ACTION VISITOR  (because of gesture:wave)
+           hub: Someone is at the door. Battery: about 68 days left.  [battery 68.3 days, 87 ms after the board decided]
+   184.60 s  heard gesture knock   (0.99)
+   184.60 s  ACTION VISITOR  (because of gesture:knock)
+           hub: Someone is at the door. Battery: about 66 days left.  [battery 65.6 days, 40 ms after the board decided]
+   187.20 s  heard gesture circle  (1.00)
+   187.20 s  ACTION MESSAGE  (because of gesture:circle)
+           hub: A visitor's message is held while do not disturb is on. Battery: about 66 days left.  [battery 65.6 days, 54 ms after the board decided]
+   202.00 s  heard gesture knock   (0.97)
+   202.00 s  ACTION VISITOR  (because of gesture:knock)
+           hub: Someone is at the door. Battery: about 64 days left.  [battery 63.9 days, 15 ms after the board decided]
+   205.40 s  heard gesture circle  (0.99)
+   205.40 s  ACTION MESSAGE  (because of gesture:circle)
+           hub: A visitor's message is held while do not disturb is on. Battery: about 64 days left.  [battery 63.9 days, 82 ms after the board decided]
+   213.40 s  heard gesture wave    (1.00)
+   213.40 s  ACTION VISITOR  (because of gesture:wave)
+           hub: Someone is at the door. Battery: about 63 days left.  [battery 62.7 days, 75 ms after the board decided]
+   216.99 s  heard word    on      (0.89)
+   216.99 s  ACTION MESSAGE  (because of word:on)
+           hub: A visitor's message is held while do not disturb is on. Battery: about 63 days left.  [battery 62.7 days, 54 ms after the board decided]
+   227.40 s  heard gesture wave    (1.00)
+   227.40 s  ACTION VISITOR  (because of gesture:wave)
+           hub: Someone is at the door. Battery: about 62 days left.  [battery 61.6 days, 35 ms after the board decided]
+   230.39 s  heard word    on      (0.99)
+   230.39 s  ACTION MESSAGE  (because of word:on)
+           hub: A visitor's message is held while do not disturb is on. Battery: about 62 days left.  [battery 61.6 days, 54 ms after the board decided]
+   239.00 s  heard gesture tilt    (1.00)
+   239.00 s  ACTION DND      (because of gesture:tilt)
+           hub: Do not disturb is OFF. Battery: about 62 days left.  [battery 61.6 days, 73 ms after the board decided]
+   242.20 s  heard gesture circle  (1.00)
+   244.80 s  heard gesture wave    (1.00)
+   244.80 s  ACTION VISITOR  (because of gesture:wave)
+           hub: Someone is at the door. Battery: about 60 days left.  [battery 60.4 days, 73 ms after the board decided]
+   257.60 s  heard gesture wave    (0.98)
+   257.60 s  ACTION VISITOR  (because of gesture:wave)
+           hub: Someone is at the door. Battery: about 59 days left.  [battery 59.3 days, 71 ms after the board decided]
+   260.79 s  heard word    stop    (1.00)
+   260.79 s  ACTION CANCEL   (because of word:stop)
+           hub: The visitor cancelled; nothing to do. Battery: about 59 days left.  [battery 59.3 days, 54 ms after the board decided]
+   268.19 s  heard word    on      (1.00)
+   277.19 s  heard word    go      (1.00)
+   282.60 s  heard gesture wave    (1.00)
+   282.60 s  ACTION VISITOR  (because of gesture:wave)
+           hub: Someone is at the door. Battery: about 58 days left.  [battery 58.1 days, 89 ms after the board decided]
+
+time the board spent on 300 s of stream:
+   MFCC features               26893.9 ms     8.96 % of the time
+   word model                   1064.1 ms     0.35 % of the time
+   gesture model                1000.6 ms     0.33 % of the time
+   detection + door rules          4.3 ms     0.00 % of the time
+   sending results                 3.0 ms     0.00 % of the time
+   framing, CRC, buffers       35148.7 ms    11.72 % of the time
+   TOTAL busy                  64114.5 ms    21.37 %   (the rest: waiting for data)
+bytes: 10,170,013 into the board, 1,955 out of it
+hub: 37 replies, 58 ms average from the board's decision to the reply (max 109 ms)
+word     recall 0.79 (15/19)  precision 1.00  missed 4  false 0  avg delay 0.536 s
+gesture  recall 1.00 (27/27)  precision 0.90  missed 0  false 3  avg delay 0.692 s
+ACTIONS  recall 0.90 (37/41)  precision 1.00  missed 4  wrong/extra 0  avg delay 0.643 s  false wake-ups per streamed hour 0.0
+   cancel   4/5 correct, 0 false
+   dnd      2/2 correct, 0 false
+   message  6/7 correct, 0 false
+   ring     3/5 correct, 0 false
+   urgent   2/2 correct, 0 false
+   visitor  20/20 correct, 0 false
+VALID run, saved run_22_hub_day1_final_a797fa909f.json
